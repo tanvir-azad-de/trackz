@@ -103,3 +103,20 @@ textarea {
   -webkit-appearance: none;
   appearance: none;
 }
+
+/* Press feedback on every tap target (user request 2026-12-28). Every
+   onClick in the app is on a <button> (Card renders one when tappable),
+   so this one selector covers them all. Opacity, not a background: it
+   stacks with the per-component :active backgrounds instead of fighting
+   them. Press is instant and release fades: iOS's own touch feel, and a
+   fade-in on press would make a quick tap show nothing.
+   main.tsx's empty touchstart listener is what makes iOS Safari apply
+   :active at all. */
+button {
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+button:active:not(:disabled) {
+  opacity: 0.6;
+  transition-duration: 0s;
+}

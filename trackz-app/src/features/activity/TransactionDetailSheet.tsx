@@ -12,6 +12,7 @@ import { EntryScreen } from "@/features/entry/EntryScreen";
 import { debtBalanceProblem } from "@/features/entry/debtBalance";
 import type { Account, Category } from "@/domain/transaction";
 import type { MerchantOptions } from "@/features/entry/pickerOptions";
+import { haptic } from "@/app/haptic";
 
 interface TransactionDetailSheetProps {
   transaction: Transaction | null;
@@ -80,6 +81,7 @@ export function TransactionDetailSheet({
     // A toast on tap rather than a disabled Save, as in EntrySheet.
     const problem = debtBalanceProblem(transactions, transactionBeingEdited, updated);
     if (problem) return onRejected(problem);
+    haptic();
     // Before onSave, for the same sync-ordering reason as EntrySheet.
     for (const [name, type] of Object.entries(newAccountTypes(draftInProgress, accounts))) setAccountType(name, type);
     onSave(updated);
@@ -92,6 +94,7 @@ export function TransactionDetailSheet({
       setConfirmingDelete(false);
       return onRejected(problem);
     }
+    haptic();
     onDelete(transactionBeingEdited);
   }
 

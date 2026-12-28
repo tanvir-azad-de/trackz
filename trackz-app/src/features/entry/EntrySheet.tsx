@@ -10,6 +10,7 @@ import { EntryScreen } from "./EntryScreen";
 import { debtBalanceProblem } from "./debtBalance";
 import { recordHistory } from "@/storage/history";
 import type { Transaction } from "@/domain/transaction";
+import { haptic } from "@/app/haptic";
 
 interface EntrySheetProps {
   open: boolean;
@@ -50,6 +51,8 @@ export function EntrySheet({ open, transactions, onClose, onSaved, onRejected }:
     // whole point of the message.
     const problem = debtBalanceProblem(transactions, null, tx);
     if (problem) return onRejected(problem);
+    // After both refusals, so a rejected Save gets the toast, not a success tap.
+    haptic();
     // Before addTransaction: its write arms the sync debounce, and that
     // sync reads the account-type map, so the new type rides along.
     for (const [name, type] of Object.entries(newAccountTypes(draft, accounts))) setAccountType(name, type);

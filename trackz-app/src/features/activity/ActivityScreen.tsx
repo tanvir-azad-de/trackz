@@ -31,6 +31,7 @@ import "./MonthPills.css";
 import "./FilterSheet.css";
 import "./TransactionDetailSheet.css";
 import "./ActivityScreen.css";
+import { haptic } from "@/app/haptic";
 
 interface ActivityScreenProps {
   /**
@@ -96,6 +97,7 @@ export function ActivityScreen({ filter, setFilter, onToast }: ActivityScreenPro
   const [jump, setJump] = useState<MonthJump | null>(null);
 
   function handleToggleDaysOnly() {
+    haptic();
     const next = !daysOnly;
     setDaysOnly(next);
     saveDaysOnly(next);
