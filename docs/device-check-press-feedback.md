@@ -1,5 +1,7 @@
 # Device check: press opacity + haptics (2026-12-28)
 
+DEVICE-VERIFIED 2026-12-28 on production: all 6 passed, installed PWA included.
+
 Round 1 (d5a54bb, programmatic switch click): 1 passed, 2-5 failed, no
 ticks at all. Replaced by HapticButton (real tap on a hidden switch).
 Round 2 DEVICE-VERIFIED 2026-12-28 on the dev server (iPhone, Safari
