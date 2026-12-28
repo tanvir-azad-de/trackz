@@ -1,5 +1,6 @@
 import type { ComponentChildren } from "preact";
 import { Handshake, House, List, Plus, Settings } from "@/components/icons";
+import { HapticButton } from "@/components/HapticButton";
 
 export type TabName = "home" | "activity" | "accounts" | "settings";
 
@@ -37,9 +38,9 @@ export function TabBar({ active, onNavigate, onFabPress }: TabBarProps) {
           <TabButton key={tab.name} tab={tab} active={active === tab.name} onNavigate={onNavigate} />
         ))}
       </div>
-      <button type="button" class="tab-bar__fab" onClick={onFabPress} aria-label="Add transaction">
+      <HapticButton class="tab-bar__fab" onClick={onFabPress} ariaLabel="Add transaction">
         <Plus size="1em" />
-      </button>
+      </HapticButton>
     </nav>
   );
 }

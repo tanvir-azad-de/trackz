@@ -31,7 +31,7 @@ import "./MonthPills.css";
 import "./FilterSheet.css";
 import "./TransactionDetailSheet.css";
 import "./ActivityScreen.css";
-import { haptic } from "@/app/haptic";
+import { HapticButton } from "@/components/HapticButton";
 
 interface ActivityScreenProps {
   /**
@@ -97,7 +97,6 @@ export function ActivityScreen({ filter, setFilter, onToast }: ActivityScreenPro
   const [jump, setJump] = useState<MonthJump | null>(null);
 
   function handleToggleDaysOnly() {
-    haptic();
     const next = !daysOnly;
     setDaysOnly(next);
     saveDaysOnly(next);
@@ -198,15 +197,14 @@ export function ActivityScreen({ filter, setFilter, onToast }: ActivityScreenPro
             <SlidersHorizontal size="1em" />
             {filterIsActive && <span class="activity-screen__filter-badge" />}
           </button>
-          <button
-            type="button"
+          <HapticButton
             class={`activity-screen__filter-button${daysOnly ? " activity-screen__filter-button--on" : ""}`}
             onClick={handleToggleDaysOnly}
-            aria-label="Show days only"
-            aria-pressed={daysOnly}
+            ariaLabel="Show days only"
+            ariaPressed={daysOnly}
           >
             <ListCollapse size="1em" />
-          </button>
+          </HapticButton>
           {/* Resets everything, search text included (user request
               2026-11-17, reversing 2026-11-11's keep-the-search). */}
           {filterIsActive && (

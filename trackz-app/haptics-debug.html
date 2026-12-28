@@ -1,0 +1,110 @@
+<!doctype html>
+<!--
+  Dev-only haptics test bench (2026-12-28): the switch trick in
+  src/app/haptic.ts fired nothing on a real iPhone. Each button below tries
+  one variant; whichever buzzes on the device is what haptic.ts adopts.
+  Not shipped: vite build only bundles index.html.
+  Open at http://<mac LAN IP>:5173/haptics-debug.html (npm run dev -- --host).
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Haptics debug</title>
+    <style>
+      body { background: #111; color: #eee; font: 16px -apple-system, sans-serif; margin: 0; padding: 16px; }
+      button, .row { display: block; width: 100%; margin: 0 0 10px; padding: 16px; font-size: 16px;
+        background: #222; color: #eee; border: 1px solid #333; border-radius: 12px; text-align: left; }
+      #info { font-size: 13px; color: #999; white-space: pre-wrap; margin-bottom: 16px; }
+      .vh { position: fixed; left: 0; top: 0; width: 1px; height: 1px; opacity: 0.01; overflow: hidden; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="info"></div>
+
+    <p>Baseline: tap the real switch. If this does not tick, Safari haptics are off on this phone (System Haptics, Low Power Mode) and nothing below can work.</p>
+    <label class="row">D. Real visible switch <input type="checkbox" switch /></label>
+
+    <button data-v="A">A. Label in &lt;head&gt;, display:none (shipped)</button>
+    <button data-v="B">B. Label in &lt;body&gt;, display:none</button>
+    <button data-v="C">C. Label in &lt;body&gt;, visually hidden (rendered)</button>
+    <button data-v="F">F. Persistent hidden label, mounted at load</button>
+    <button data-v="G">G. input.click() instead of label.click()</button>
+    <button data-v="H">H. Pointerdown, not click (C's element)</button>
+
+    <label id="persist" class="vh" aria-hidden="true"><input type="checkbox" switch /></label>
+
+    <p>Round 2: your real tap lands on a switch. Tap the middle of each button.</p>
+    <label class="row">I. Tap this text, not the switch <input type="checkbox" switch /></label>
+    <div class="wrap"><button>J. Invisible switch input stretched over the button</button>
+      <input class="cover" type="checkbox" switch /></div>
+    <div class="wrap"><button>K. Invisible label (with a small switch inside) over the button</button>
+      <label class="cover"><input type="checkbox" switch class="tiny" /></label></div>
+    <div class="wrap"><button>L. Like J, opacity 0.01 instead of 0</button>
+      <input class="cover faint" type="checkbox" switch /></div>
+    <div class="wrap"><button>M. Like K, label opacity 0.01, switch visible size</button>
+      <label class="cover faint"><input type="checkbox" switch /></label></div>
+    <p id="log"></p>
+    <style>
+      .wrap { position: relative; margin-bottom: 10px; }
+      .wrap button { margin: 0; }
+      .cover { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
+      label.cover { display: block; }
+      .faint { opacity: 0.01; }
+      .tiny { width: 1px; height: 1px; }
+    </style>
+    <script>
+      // Confirms the tap reached the switch even when nothing ticks.
+      for (const el of document.querySelectorAll(".wrap input")) {
+        el.addEventListener("change", () => {
+          document.getElementById("log").textContent =
+            el.parentElement.querySelector("button").textContent.slice(0, 2) + " toggled at " + new Date().toLocaleTimeString();
+        });
+      }
+    </script>
+
+    <script>
+      const info = document.getElementById("info");
+      info.textContent = [
+        navigator.userAgent,
+        "standalone: " + (navigator.standalone === true || matchMedia("(display-mode: standalone)").matches),
+        "typeof navigator.vibrate: " + typeof navigator.vibrate,
+        "switch supported: " + ("switch" in HTMLInputElement.prototype),
+      ].join("\n");
+
+      function make(parent, cls, hide) {
+        const label = document.createElement("label");
+        label.setAttribute("aria-hidden", "true");
+        if (cls) label.className = cls;
+        if (hide) label.style.display = "none";
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.setAttribute("switch", "");
+        label.appendChild(input);
+        parent.appendChild(label);
+        return { label, input };
+      }
+
+      const run = {
+        A() { const { label } = make(document.head, "", true); label.click(); label.remove(); },
+        B() { const { label } = make(document.body, "", true); label.click(); label.remove(); },
+        C() { const { label } = make(document.body, "vh", false); label.click(); label.remove(); },
+        F() { document.getElementById("persist").click(); },
+        G() { const { label, input } = make(document.body, "vh", false); input.click(); label.remove(); },
+      };
+
+      for (const b of document.querySelectorAll("button[data-v]")) {
+        const v = b.dataset.v;
+        if (v === "H") {
+          b.addEventListener("pointerdown", () => {
+            const { label } = make(document.body, "vh", false);
+            label.click();
+            label.remove();
+          });
+        } else {
+          b.addEventListener("click", () => run[v]());
+        }
+      }
+    </script>
+  </body>
+</html>

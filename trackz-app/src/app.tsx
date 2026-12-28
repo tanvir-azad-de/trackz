@@ -18,7 +18,6 @@ import { useSyncStatus } from "@/storage/useSyncStatus";
 import "@/app/TabBar.css";
 import "@/components/Card.css";
 import "@/components/Toast.css";
-import { haptic } from "@/app/haptic";
 
 /**
  * App shell: 4-tab navigation + center FAB. Home (Phase 10), Activity
@@ -139,14 +138,7 @@ export function App() {
       )}
       {activeTab === "accounts" && <AccountsScreen onDrillDown={navigateToActivity} />}
       {activeTab === "settings" && <SettingsScreen onToast={setToast} onDrillDown={navigateToActivity} />}
-      <TabBar
-        active={activeTab}
-        onNavigate={setActiveTab}
-        onFabPress={() => {
-          haptic();
-          setEntryOpen(true);
-        }}
-      />
+      <TabBar active={activeTab} onNavigate={setActiveTab} onFabPress={() => setEntryOpen(true)} />
       <EntrySheet
         open={entryOpen}
         transactions={transactions}

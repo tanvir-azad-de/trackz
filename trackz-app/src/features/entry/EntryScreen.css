@@ -407,10 +407,14 @@ body:has(.entry-sheet) .toast {
   font-size: var(--text-base);
 }
 
-.entry-form__save:disabled {
+.entry-form__save:disabled,
+.entry-form__save[aria-disabled="true"] {
   opacity: 0.5;
 }
 
-.entry-form__save:active:not(:disabled) {
+/* aria-disabled is the Save in the entry header, a HapticButton (a
+   <label>, which has no :disabled); Done and CategorySheet's OK are
+   still <button>s. */
+.entry-form__save:active:not(:disabled):not([aria-disabled="true"]) {
   background: var(--accent-strong);
 }

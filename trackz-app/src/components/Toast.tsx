@@ -1,5 +1,5 @@
 import { useEffect } from "preact/hooks";
-import { haptic } from "@/app/haptic";
+import { HapticButton } from "./HapticButton";
 
 export interface ToastState {
   id: number; // bumped on every show() so a repeat toast restarts its own timer
@@ -41,17 +41,15 @@ export function Toast({ toast, onDismiss, durationMs = 5000 }: ToastProps) {
     <div class="toast" role="status">
       <span class="toast__message">{toast.message}</span>
       {toast.actionLabel && toast.onAction && (
-        <button
-          type="button"
+        <HapticButton
           class="toast__action"
           onClick={() => {
-            haptic();
             toast.onAction?.();
             onDismiss();
           }}
         >
           {toast.actionLabel}
-        </button>
+        </HapticButton>
       )}
     </div>
   );

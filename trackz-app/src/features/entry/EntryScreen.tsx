@@ -13,6 +13,7 @@ import { merchantInScope, merchantsFor, pickerNames, sortedByLabel } from "@/fea
 import type { MerchantOptions } from "@/features/entry/pickerOptions";
 import "@/components/Sheet.css";
 import "./EntryScreen.css";
+import { HapticButton } from "@/components/HapticButton";
 
 // Alphabetical by visible label, like every other list on this screen.
 const TYPE_OPTIONS = sortedByLabel(CATEGORY_TYPES, categoryTypeLabel);
@@ -236,9 +237,9 @@ function EntryBody({
           <X size="1em" />
         </button>
         <h2 class="entry__title">{title}</h2>
-        <button type="button" class="entry-form__save entry__save" onClick={onSave} disabled={!canSave}>
+        <HapticButton class="entry-form__save entry__save" onClick={onSave} disabled={!canSave}>
           {saveLabel}
-        </button>
+        </HapticButton>
       </div>
 
       <button

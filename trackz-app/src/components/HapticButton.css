@@ -1,0 +1,41 @@
+/* A <label> standing in for a <button> (see HapticButton.tsx), so it
+   needs the button defaults a label lacks. Site classes still override
+   display/layout after this. */
+.haptic-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  cursor: pointer;
+  font-family: inherit;
+  -webkit-user-select: none;
+  user-select: none;
+  /* Long-press on a label otherwise offers the text-selection callout. */
+  -webkit-touch-callout: none;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.haptic-button:active:not([aria-disabled="true"]) {
+  opacity: 0.6;
+  transition-duration: 0s;
+}
+
+.haptic-button[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* Invisible but rendered and hit-testable through its label: the
+   measured-working shape was a 1px switch inside an opacity-0 label.
+   Not display:none and not visibility:hidden — both stop it rendering,
+   and an unrendered switch has nothing to toggle. */
+.haptic-button__switch {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}

@@ -12,7 +12,7 @@ import { EntryScreen } from "@/features/entry/EntryScreen";
 import { debtBalanceProblem } from "@/features/entry/debtBalance";
 import type { Account, Category } from "@/domain/transaction";
 import type { MerchantOptions } from "@/features/entry/pickerOptions";
-import { haptic } from "@/app/haptic";
+import { HapticButton } from "@/components/HapticButton";
 
 interface TransactionDetailSheetProps {
   transaction: Transaction | null;
@@ -81,7 +81,6 @@ export function TransactionDetailSheet({
     // A toast on tap rather than a disabled Save, as in EntrySheet.
     const problem = debtBalanceProblem(transactions, transactionBeingEdited, updated);
     if (problem) return onRejected(problem);
-    haptic();
     // Before onSave, for the same sync-ordering reason as EntrySheet.
     for (const [name, type] of Object.entries(newAccountTypes(draftInProgress, accounts))) setAccountType(name, type);
     onSave(updated);
@@ -94,7 +93,6 @@ export function TransactionDetailSheet({
       setConfirmingDelete(false);
       return onRejected(problem);
     }
-    haptic();
     onDelete(transactionBeingEdited);
   }
 
@@ -107,9 +105,9 @@ export function TransactionDetailSheet({
       <button type="button" class="transaction-detail__confirm-cancel" onClick={() => setConfirmingDelete(false)}>
         Cancel
       </button>
-      <button type="button" class="transaction-detail__confirm-delete" onClick={handleDeleteConfirmed}>
+      <HapticButton class="transaction-detail__confirm-delete" onClick={handleDeleteConfirmed}>
         Delete
-      </button>
+      </HapticButton>
     </div>
   ) : (
     <button type="button" class="transaction-detail__delete" onClick={() => setConfirmingDelete(true)}>
